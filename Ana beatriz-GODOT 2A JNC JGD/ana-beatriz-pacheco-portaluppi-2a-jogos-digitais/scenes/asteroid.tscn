@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ot3jptn8qpmt"]
+
+[ext_resource type="Script" uid="uid://dbgo77vbmorf" path="res://scripts/asteroid.gd" id="1_6mo6b"]
+[ext_resource type="Texture2D" uid="uid://ds44gfulfcp47" path="res://assets/obstacle.png" id="2_t4se3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pnq5b"]
+radius = 47.095646
+
+[node name="Asteroid" type="Node2D" unique_id=277596595]
+script = ExtResource("1_6mo6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2119305928]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_t4se3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=762322906]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1218871642]
+shape = SubResource("CircleShape2D_pnq5b")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1439902983]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

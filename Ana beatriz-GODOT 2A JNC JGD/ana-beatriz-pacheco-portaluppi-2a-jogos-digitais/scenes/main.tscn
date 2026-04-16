@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c4umnnt2p8tht"]
+
+[ext_resource type="Script" uid="uid://b3pdqqo6xs5mt" path="res://scripts/spaceship.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://chyeci1g42t1r" path="res://assets/nave.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://b1fpnrtn7nl1l" path="res://scripts/main.gd" id="1_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(229.33334, 74.66667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(305.77783, 99.55557)
+
+[node name="Main" type="Node2D" unique_id=448190768]
+script = ExtResource("1_sugp2")
+
+[node name="Spaceship" type="CharacterBody2D" parent="." unique_id=1418428440]
+position = Vector2(217, 201)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_0wfyh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Spaceship" unique_id=1091336133]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_o5qli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spaceship" unique_id=836309476]
+position = Vector2(-0.6666565, -1.333313)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Area2D" type="Area2D" parent="Spaceship" unique_id=1167890790]
+scale = Vector2(0.75, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spaceship/Area2D" unique_id=797776045]
+position = Vector2(-0.8888855, -1.777771)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Timer" type="Timer" parent="." unique_id=738871495]
+autostart = true
+
+[connection signal="game_over" from="Spaceship" to="." method="_on_spaceship_game_over"]
+[connection signal="area_entered" from="Spaceship/Area2D" to="Spaceship" method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
